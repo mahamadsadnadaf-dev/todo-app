@@ -1,4 +1,4 @@
-import react from "react";
+import React from "react";
 import { useState } from "react";
 
 
@@ -11,6 +11,16 @@ function App(){
     setTodos([...todos, {id:Date.now(), text:inputValue, completed:false}]);
     setInputValue('');
   };
+
+  const handleDelete = (id) =>{
+    setTodos(todos.filter((todo) => todo.id != id));
+  };
+
+  const handleToggle = (id) =>{
+    setTodos(todos.map((todo)=>
+      todo.id == id?{...todo, completed:!todo.completed}:todo
+    ));
+  };
   return (
     <div>
       <h1>Todo App</h1>
@@ -22,11 +32,21 @@ function App(){
         />
         <button onClick = {handleAddTodo}>Add</button>
 
-        <ul>
-          {todos.map((todo)=>(
-            <li key={todo.id}>{todo.text}</li>
-          ))}
-        </ul>
+    <ul>
+      {todos.map((todo) => (
+        <li key={todo.id}
+        onClick = {()=> handleToggle(todo.id)}
+        style={{
+          textDecoration:todo.completed?'line-through':'none',
+          cursor:'pointer',
+          color:todo.completed?"green ":"red "
+        }}
+        >
+          {todo.text}
+          <button onClick={() => handleDelete(todo.id)}>Delete</button>
+        </li>
+      ))}
+    </ul>
     </div>
   );
 }
